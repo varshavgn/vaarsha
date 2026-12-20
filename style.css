@@ -408,12 +408,6 @@ main {
   box-shadow: 0 0 14px 5px rgb(103 146 137 / 30%);
 }
 
-.gallery .art-card img.was-enlarged {
-  outline: 2px solid rgb(103 146 137 / 72%);
-  outline-offset: 3px;
-  box-shadow: 0 0 14px 5px rgb(103 146 137 / 30%);
-}
-
 body.lightbox-open {
   overflow: hidden;
 }
@@ -1952,5 +1946,330 @@ body.lightbox-open {
 
   .secret-page p {
     font-size: clamp(16px, 5vw, 20px);
+  }
+}
+
+/* Responsive salon-style gallery wall. */
+.gallery-wall-page {
+  min-height: 100vh;
+  padding-bottom: 120px;
+}
+
+.gallery-wall {
+  margin-top: 150px;
+  width: calc(100% - 11px);
+}
+
+.gallery-wall-group {
+  display: grid;
+  gap: clamp(8px, 0.9vw, 12px);
+  grid-auto-flow: dense;
+  grid-auto-rows: 4px;
+  margin-bottom: clamp(8px, 0.9vw, 12px);
+}
+
+.wall-group-art {
+  grid-auto-rows: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wall-art-note {
+  align-self: stretch;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  justify-content: flex-end;
+  padding: clamp(18px, 2.5vw, 38px);
+}
+
+.wall-art-note p {
+  font-size: clamp(14px, 1.35vw, 18px);
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.wall-art-note p + p {
+  margin-top: clamp(12px, 1.8vw, 24px);
+}
+
+.wall-feature-joey {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.wall-feature-viv {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.wall-art-note-first {
+  grid-column: 3 / 5;
+  grid-row: 1;
+}
+
+.wall-art-note-second {
+  grid-column: 1 / 3;
+  grid-row: 2;
+}
+
+.wall-feature-hamel {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.wall-feature-waiting {
+  grid-column: 4;
+  grid-row: 2;
+}
+
+.wall-feature-raja {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.wall-feature-emu {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.wall-feature-self-portrait {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+.wall-art-note-third {
+  grid-column: 4;
+  grid-row: 3;
+  padding-inline: clamp(12px, 1.5vw, 22px);
+}
+
+.wall-art-note-third p + p {
+  margin-top: clamp(8px, 1vw, 14px);
+}
+
+.wall-art-note-fourth {
+  align-items: flex-end;
+  contain: size;
+  grid-column: 1 / 4;
+  grid-row: 4;
+  height: 100%;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.wall-art-note-fourth p {
+  max-height: 100%;
+  overflow-wrap: anywhere;
+  transform: rotate(180deg);
+  white-space: normal;
+  writing-mode: vertical-rl;
+}
+
+.wall-art-note-fifth {
+  grid-column: 3 / 5;
+  grid-row: 5;
+}
+
+.wall-feature-mistake {
+  grid-column: 4;
+  grid-row: 4;
+}
+
+.wall-feature-octopus {
+  grid-column: 1;
+  grid-row: 5;
+}
+
+.wall-feature-search {
+  grid-column: 2;
+  grid-row: 5;
+}
+
+.wall-group-ceramics {
+  grid-auto-rows: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wall-card.wall-ceramics-hands {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.wall-card.wall-ceramics-red-vase {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.wall-card.wall-ceramics-little-red {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.wall-card.wall-ceramics-woman {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.wall-card.wall-ceramics-green-vase {
+  grid-column: 4;
+  grid-row: 2;
+}
+
+.wall-group-crafts {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.wall-group-crafts .wall-full-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.wall-group-crafts .wall-full-row .wall-frame {
+  grid-column: 1;
+}
+
+.wall-group-fashion {
+  grid-auto-rows: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wall-card.wall-fashion-victoria {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.wall-card.wall-fashion-ava {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.wall-card.wall-fashion-julia {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.wall-fashion-note {
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: flex-start;
+  padding-inline: clamp(14px, 1.8vw, 26px);
+}
+
+.wall-fashion-note p + p {
+  margin-top: clamp(8px, 1vw, 14px);
+}
+
+.wall-group-florals {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wall-card {
+  align-self: start;
+  grid-column: span 1;
+  min-width: 0;
+}
+
+.wall-wide {
+  grid-column: span 2;
+}
+
+.wall-frame {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+  padding: 0;
+}
+
+.wall-art .wall-frame {
+  aspect-ratio: 243 / 320;
+  padding: 0;
+}
+
+.wall-frame img {
+  cursor: zoom-in;
+  display: block;
+  transition: filter 160ms ease, box-shadow 160ms ease;
+  width: 100%;
+}
+
+.wall-art .wall-frame img {
+  height: 100%;
+  object-fit: contain;
+}
+
+.wall-art.wall-crop .wall-frame img {
+  object-fit: cover;
+}
+
+.wall-card:not(.wall-art) .wall-frame img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.wall-card.wall-fashion .wall-frame img {
+  object-fit: contain;
+}
+
+.wall-zoom .wall-frame img {
+  transform: scale(1.04);
+}
+
+.wall-card p {
+  display: none;
+}
+
+.wall-frame img:hover {
+  filter: brightness(0.92);
+}
+
+.wall-frame img:focus-visible {
+  box-shadow: 0 0 15px 6px rgb(103 146 137 / 40%);
+  outline: 2px solid rgb(103 146 137 / 82%);
+  outline-offset: -2px;
+}
+
+@media (max-width: 980px) {
+  .gallery-wall {
+    margin-top: 150px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-wall-page {
+    padding-bottom: 72px;
+  }
+
+  .gallery-wall {
+    margin-top: 148px;
+  }
+
+  .gallery-wall-group {
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+
+  .wall-art-note {
+    padding: 8px;
+  }
+
+  .wall-art-note p {
+    font-size: clamp(8px, 2.4vw, 11px);
+    line-height: 1.16;
+  }
+
+  .wall-art-note p + p,
+  .wall-fashion-note p + p,
+  .wall-art-note-third p + p {
+    margin-top: 5px;
+  }
+
+  .wall-art-note-fourth {
+    padding: 0;
   }
 }
